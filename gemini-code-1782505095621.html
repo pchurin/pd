@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Оценка вероятности дефолта компании (Интеграция с ФНС)</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-slate-50 min-h-screen text-slate-800">
+
+    <div class="max-w-4xl mx-auto px-4 py-12">
+        <div class="text-center mb-10">
+            <h1 class="text-3xl font-bold text-slate-900 mb-2">Экспресс-оценка вероятности дефолта</h1>
+            <p class="text-slate-500">Введите ИНН для загрузки реальных данных из ФНС и проведения скоринга</p>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 mb-8">
+            <form id="scoringForm" onsubmit="analyzeINN(event)" class="space-y-4">
+                <div>
+                    <label for="inn" class="block text-sm font-medium text-slate-700 mb-2">ИНН организации (10 или 12 цифр)</label>
+                    <div class="flex gap-3">
+                        <input 
+                            type="text" 
+                            id="inn" 
+                            maxlength="12"
+                            placeholder="Например, 7707083893" 
+                            class="flex-1 px-4 py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-all text-lg tracking-wider"
+                            required
+                        >
+                        <button 
+                            type="submit" 
+                            id="submitBtn"
+                            class="bg-blue-600 hover:bg-blue-700 text-white font-medium px-6 py-3 rounded-xl transition-colors shadow-sm flex items-center gap-2 shrink-0 disabled:opacity-50"
+                        >
+                            <span id="btnText">Анализировать</span>
+                        </button>
+                    </div>
+                    <p id="errorText" class="text-red-500 text-sm mt-2 hidden"></p>
+                </div>
+            </form>
+        </div>
+
+        <div id="resultBlock" class="hidden space-y-6">
+            
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-8 flex flex-col md:flex-row items-center gap-8">
+                <div class="relative flex items-center justify-center shrink-0">
+                    <svg class="w-36 h-36 transform -rotate-90">
+                        <circle cx="72" cy="72" r="64" stroke-width="12" stroke="#e2e8f0" fill="transparent"/>
+                        <circle id="progressCircle" cx="72" cy="72" r="64" stroke-width="12" stroke-dasharray="402" stroke-dashoffset="402" fill="transparent" class="transition-
